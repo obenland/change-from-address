@@ -156,14 +156,14 @@ class Test_Change_From_Address extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Tests that the rendered fields submit under the registered option names.
+	 * Tests that the rendered fields and their labels use the registered option names.
 	 */
 	public function test_settings_fields_submit_the_registered_options() {
 		cefko_register_settings();
 
 		ob_start();
 		do_settings_fields( 'general', 'cefko_email_from_settings_section' );
-		preg_match_all( '/<input name="([^"]+)"/', ob_get_clean(), $matches );
+		preg_match_all( '/<label for="([^"]+)">.*?<input name="\1" id="\1"/s', ob_get_clean(), $matches );
 
 		$this->assertSame( array( 'cefko_email_from_name', 'cefko_email_from_address' ), $matches[1] );
 	}
