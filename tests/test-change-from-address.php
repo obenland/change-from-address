@@ -156,8 +156,7 @@ class Test_Change_From_Address extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Tests that the rendered fields submit under the option names WordPress
-	 * saves for the General screen; any other name is silently dropped.
+	 * Tests that the rendered fields submit under the registered option names.
 	 */
 	public function test_settings_fields_submit_the_registered_options() {
 		cefko_register_settings();
@@ -167,6 +166,19 @@ class Test_Change_From_Address extends WP_UnitTestCase {
 		preg_match_all( '/<input name="([^"]+)"/', ob_get_clean(), $matches );
 
 		$this->assertSame( array( 'cefko_email_from_name', 'cefko_email_from_address' ), $matches[1] );
+	}
+
+	/**
+	 * Tests that saving an unusable address keeps the default sender, so mail still goes out.
+	 */
+	public function test_invalid_address_keeps_default_sender() {
+		cefko_register_settings();
+		update_option( 'cefko_email_from_address', 'noreply@example' );
+
+		$this->assertSame(
+			'wordpress@example.com',
+			apply_filters( 'wp_mail_from', 'wordpress@example.com' )
+		);
 	}
 
 	/**

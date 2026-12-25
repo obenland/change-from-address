@@ -40,7 +40,7 @@ function cefko_register_settings() {
 		'general',
 		'cefko_email_from_address',
 		array(
-			'sanitize_callback' => 'sanitize_text_field',
+			'sanitize_callback' => 'sanitize_email',
 		)
 	);
 
