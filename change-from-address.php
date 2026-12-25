@@ -3,7 +3,7 @@
  * Plugin Name: Change From Address
  * Plugin URI: https://wordpress.org/plugins/change-from-address/
  * Description: Allows you to change the default email address and sender name for emails sent by WordPress.
- * Version: 3
+ * Version: 4
  * Author: obenland
  * Author URI: https://konstantin.obenland.it
  * License: GPLv2 or later
@@ -40,7 +40,7 @@ function cefko_register_settings() {
 		'general',
 		'cefko_email_from_address',
 		array(
-			'sanitize_callback' => 'sanitize_text_field',
+			'sanitize_callback' => 'sanitize_email',
 		)
 	);
 
@@ -69,7 +69,7 @@ function cefko_register_settings() {
 		'general',
 		'cefko_email_from_settings_section',
 		array(
-			'label_for' => 'cefko_from_email_address',
+			'label_for' => 'cefko_email_from_address',
 		)
 	);
 }
@@ -80,7 +80,7 @@ add_action( 'admin_init', 'cefko_register_settings' );
  */
 function cefko_from_name_field_callback() {
 	printf(
-		'<input name="cefko_email_from_name" type="text" class="regular-text" value="%s" />',
+		'<input name="cefko_email_from_name" id="cefko_email_from_name" type="text" class="regular-text" value="%s" />',
 		esc_attr( get_option( 'cefko_email_from_name' ) )
 	);
 }
@@ -101,7 +101,7 @@ function cefko_from_email_address_field_callback() {
 	}
 
 	printf(
-		'<input name="cefko_from_email_address" type="email" class="regular-text" value="%1$s" placeholder="%2$s" />',
+		'<input name="cefko_email_from_address" id="cefko_email_from_address" type="email" class="regular-text" value="%1$s" placeholder="%2$s" />',
 		esc_attr( get_option( 'cefko_email_from_address' ) ),
 		esc_attr( $from_email )
 	);

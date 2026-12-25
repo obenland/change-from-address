@@ -3,7 +3,7 @@ Contributors: obenland
 Tags: email, sender, branding, communication, identity
 Requires at least: 4.3
 Tested up to: 7.2
-Stable tag: 3
+Stable tag: 4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -22,6 +22,7 @@ This plugin empowers you to take full control over your email communication by a
 ## Changelog
 
 ### 4
+* Fixed the From Email Address setting not being saved.
 * Raised the minimum required PHP version to 7.4.
 
 ### 3
