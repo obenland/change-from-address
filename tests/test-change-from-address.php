@@ -190,6 +190,50 @@ class Test_Change_From_Address extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Tests that the settings show up in the site's language once a translation is installed.
+	 */
+	public function test_settings_fields_are_translated() {
+		$file = WP_LANG_DIR . '/plugins/change-from-address-de_DE.mo';
+		$mo   = new MO();
+		$mo->add_entry(
+			new Translation_Entry(
+				array(
+					'singular'     => 'From Name',
+					'translations' => array( 'Absendername' ),
+				)
+			)
+		);
+		$mo->export_to_file( $file );
+		switch_to_locale( 'de_DE' );
+
+		cefko_load_textdomain();
+		cefko_register_settings();
+		$fields = get_echo( 'do_settings_fields', array( 'general', 'cefko_email_from_settings_section' ) );
+
+		restore_previous_locale();
+		wp_delete_file( $file );
+
+		$this->assertStringContainsString( '<label for="cefko_email_from_name">Absendername</label>', $fields );
+	}
+
+	/**
+	 * Tests that the address placeholder is WordPress' default sender, which leaves out “www.”.
+	 */
+	public function test_address_placeholder_leaves_out_www() {
+		$this->skipWithoutMultisite(); // The network address can't be changed on a single site.
+
+		global $current_site;
+		$original     = $current_site;
+		$current_site = self::factory()->network->create_and_get( array( 'domain' => 'www.example.org' ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restored below.
+
+		$field = get_echo( 'cefko_from_email_address_field_callback' );
+
+		$current_site = $original; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+
+		$this->assertStringContainsString( 'placeholder="wordpress@example.org"', $field );
+	}
+
+	/**
 	 * Tests that wp_mail() actually configures PHPMailer with the saved
 	 * From address and name end-to-end.
 	 *
