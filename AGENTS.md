@@ -39,7 +39,18 @@ npm run test-php
 npm run test-php-multisite
 ```
 
-`npm run start` boots a separate development site from `.wp-env.json` with the plugin active. There is no build step and no JS/CSS.
+`npm run test-php-coverage` runs both and fails unless together they cover every line of `change-from-address.php`; `phpunit-coverage.yml` does the same on pull requests. It needs the environment started with Xdebug: `npm run start:tests -- --xdebug=coverage`.
+
+`npm run start` boots a separate development site from `.wp-env.json` with the plugin active, at `http://127.0.0.1:8888`. Keep that address: WordPress can’t send mail from its default sender on `localhost`. There is no build step and no JS/CSS.
+
+Run the Playwright tests in `tests/e2e/` against that development site:
+
+```bash
+npm run start
+npm run test-e2e
+```
+
+The first run downloads the browsers. The tests reset the two options on that site. Each feature has a test there; add one with every new feature. For sent mail, they read the sender from WordPress’ mailer after a real `wp_mail()` call. Don’t capture mail with the `pre_wp_mail` filter: WordPress returns from it before it applies the sender filters.
 
 `.wordpress-org/blueprints/blueprint.json` configures the WordPress.org live preview: it logs in and opens the settings section, but doesn’t install the plugin itself.
 
@@ -54,7 +65,7 @@ The WordPress.org plugin directory is the deployment target — there is no stag
 
 ## "Tested up to" automation
 
-`.github/workflows/update-tested-up-to.yml` runs weekly (Fri 01:00 UTC) and on `workflow_dispatch`. If `api.wordpress.org` reports a newer WordPress version, it runs the PHPUnit tests against it, bumps `Tested up to:` in `README.md`, opens a PR, merges it (with `--admin` when branch protection blocks it), then waits for the merge to land. The merge starts `push-asset-readme-update.yml`, which sends the new value to WordPress.org. That only works because the merge uses `WORKFLOW_PAT`: merges with the default token don’t start other workflows.
+`.github/workflows/update-tested-up-to.yml` runs weekly (Fri 01:00 UTC) and on `workflow_dispatch`. If `api.wordpress.org` reports a newer WordPress version, it runs the PHPUnit tests (single site and multisite) and the Playwright tests against it, bumps `Tested up to:` in `README.md`, opens a PR, merges it (with `--admin` when branch protection blocks it), then waits for the merge to land. The merge starts `push-asset-readme-update.yml`, which sends the new value to WordPress.org. That only works because the merge uses `WORKFLOW_PAT`: merges with the default token don’t start other workflows.
 
 ## Conventions
 

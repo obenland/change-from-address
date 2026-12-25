@@ -32,6 +32,8 @@
 		"destroy:tests": "wp-env destroy --config .wp-env.tests.json",
 		"test": "npm run test-php",
 		"test-php": "wp-env run cli --config .wp-env.tests.json --env-cwd=/var/www/html/wp-content/plugins/change-from-address composer test",
-		"test-php-multisite": "wp-env run cli --config .wp-env.tests.json --env-cwd=/var/www/html/wp-content/plugins/change-from-address composer test-multisite"
+		"test-php-multisite": "wp-env run cli --config .wp-env.tests.json --env-cwd=/var/www/html/wp-content/plugins/change-from-address composer test-multisite",
+		"test-php-coverage": "wp-env run cli --config .wp-env.tests.json --env-cwd=/var/www/html/wp-content/plugins/change-from-address composer test-coverage",
+		"test-e2e": "wp-scripts test-playwright"
 	}
 }
