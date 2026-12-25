@@ -22,6 +22,7 @@ This plugin empowers you to take full control over your email communication by a
 ## Changelog
 
 ### 4
+* Fixed the From Email Address setting not being saved.
 * Raised the minimum required PHP version to 7.4.
 
 ### 3

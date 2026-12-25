@@ -156,6 +156,20 @@ class Test_Change_From_Address extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Tests that the rendered fields submit under the option names WordPress
+	 * saves for the General screen; any other name is silently dropped.
+	 */
+	public function test_settings_fields_submit_the_registered_options() {
+		cefko_register_settings();
+
+		ob_start();
+		do_settings_fields( 'general', 'cefko_email_from_settings_section' );
+		preg_match_all( '/<input name="([^"]+)"/', ob_get_clean(), $matches );
+
+		$this->assertSame( array( 'cefko_email_from_name', 'cefko_email_from_address' ), $matches[1] );
+	}
+
+	/**
 	 * Tests that `cefko_load_textdomain` is wired to the `init` action so the
 	 * plugin's translations actually load.
 	 */
