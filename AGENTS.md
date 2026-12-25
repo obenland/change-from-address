@@ -62,7 +62,7 @@ The WordPress.org plugin directory is the deployment target — there is no stag
 - Follow the existing comment style: `/** */` docblocks on every function with aligned `@param`/`@return`.
 - The `cefko_` prefix is load-bearing — option names and filter callback names are public API for users with existing installs. Don't rename without a migration story.
 - `.gitattributes` controls what ships to WordPress.org via `export-ignore` — anything new that shouldn't be in user installs (tests, tooling, CI) needs an entry there. Don’t add a `.distignore`: the deploy action would use it instead.
-- `trunk` requires both `phpunit.yml` checks, but that workflow only runs for the paths it lists. A PR outside them, such as one that only edits this file, stays blocked until the maintainer merges it as an admin.
+- `trunk` requires both `phpunit.yml` checks, but that workflow only runs for the paths it lists. A PR that touches none of them stays blocked, so add the path there.
 
 ## PHP versions
 
