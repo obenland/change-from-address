@@ -73,7 +73,7 @@ The WordPress.org plugin directory is the deployment target — there is no stag
 - Follow the existing comment style: `/** */` docblocks on every function with aligned `@param`/`@return`.
 - The `cefko_` prefix is load-bearing — option names and filter callback names are public API for users with existing installs. Don't rename without a migration story.
 - `.gitattributes` controls what ships to WordPress.org via `export-ignore` — anything new that shouldn't be in user installs (tests, tooling, CI) needs an entry there. Don’t add a `.distignore`: the deploy action would use it instead.
-- `trunk` requires both `phpunit.yml` checks. Don’t add `paths:` filters under `pull_request` there: a required check that never reports blocks the PR.
+- `trunk` requires both `phpunit.yml` checks and the one in `playwright.yml`. Don’t add `paths:` filters under `pull_request` in either file: a required check that never reports blocks the PR.
 - Actions in `.github/workflows/` are pinned to a full commit, with the version in a comment; Dependabot updates both. A tag can be moved to other code, and some of these steps see the WordPress.org password.
 
 ## PHP versions
