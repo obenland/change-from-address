@@ -47,14 +47,14 @@ npm run test-php-multisite
 
 The WordPress.org plugin directory is the deployment target — there is no staging/prod app. Two automated paths:
 
-- **Push to `trunk`** → `.github/workflows/push-asset-readme-update.yml` syncs `README.md` and `.wordpress-org/` assets to SVN via `10up/action-wordpress-plugin-asset-update`. Code changes are NOT shipped by this workflow.
-- **Push a git tag** → `.github/workflows/deploy.yml` ships a full release to SVN via `10up/action-wordpress-plugin-deploy`. To cut a release: bump `Version:` in `change-from-address.php`, bump `Stable tag:` and add a Changelog entry in `README.md`, merge to trunk, then tag (the tag name is the version, e.g. `4`). Tag right after merging: the merge already publishes the new `Stable tag`, before that version exists on WordPress.org.
+- **Push to `trunk`** that changes `README.md` or `.wordpress-org/` → `.github/workflows/push-asset-readme-update.yml` syncs `Tested up to:` and the `.wordpress-org/` assets to SVN via `10up/action-wordpress-plugin-asset-update`. Other `README.md` changes and code are NOT shipped by this workflow; they go out with the next release.
+- **Push a git tag** → `.github/workflows/deploy.yml` ships a full release to SVN via `10up/action-wordpress-plugin-deploy`. To cut a release: bump `Version:` in `change-from-address.php`, bump `Stable tag:` and add a Changelog entry in `README.md`, merge to trunk, then tag (the tag name is the version, e.g. `4`). Tag right after merging: nothing is synced while `Stable tag` names a version that isn’t on WordPress.org yet.
 
 `Stable tag` in `README.md` is the source of truth WordPress.org reads — keep it in sync with the plugin header `Version`.
 
 ## "Tested up to" automation
 
-`.github/workflows/update-tested-up-to.yml` runs weekly (Fri 01:00 UTC) and on `workflow_dispatch`. If `api.wordpress.org` reports a newer WordPress version, it runs the PHPUnit tests against it, bumps `Tested up to:` in `README.md`, opens a PR, merges it (with `--admin` when branch protection blocks it), waits for the merge to land, then resets the workspace to `origin/trunk` before invoking the SVN asset sync. The reset matters: `peter-evans/create-pull-request` leaves the working tree pre-PR, so without it the SVN sync would publish a stale `README.md`. Preserve that ordering when editing this workflow.
+`.github/workflows/update-tested-up-to.yml` runs weekly (Fri 01:00 UTC) and on `workflow_dispatch`. If `api.wordpress.org` reports a newer WordPress version, it runs the PHPUnit tests against it, bumps `Tested up to:` in `README.md`, opens a PR, merges it (with `--admin` when branch protection blocks it), then waits for the merge to land. The merge starts `push-asset-readme-update.yml`, which sends the new value to WordPress.org. That only works because the merge uses `WORKFLOW_PAT`: merges with the default token don’t start other workflows.
 
 ## Conventions
 
