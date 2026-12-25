@@ -13,17 +13,31 @@ const DEFAULT_SENDER = {
 	name: 'WordPress',
 };
 
+let container = '';
+
 /**
  * Runs PHP on the test site.
+ *
+ * Talks to the container directly, since `wp-env run` takes twice as long, so that only looks up the container.
  *
  * @param {string} code PHP code.
  * @return {string} Its output.
  */
 function php( code ) {
-	return execFileSync(
+	const options = {
+		encoding: 'utf8',
+		stdio: [ 'ignore', 'pipe', 'inherit' ],
+	};
+	container ||= execFileSync(
 		'wp-env',
-		[ 'run', 'cli', 'wp', 'eval', code.replace( /\s+/g, ' ' ) ],
-		{ encoding: 'utf8', stdio: [ 'ignore', 'pipe', 'inherit' ] }
+		[ 'run', 'cli', 'hostname' ],
+		options
+	).trim();
+
+	return execFileSync(
+		'docker',
+		[ 'exec', container, 'wp', 'eval', code ],
+		options
 	).trim();
 }
 
