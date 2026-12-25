@@ -39,7 +39,7 @@ npm run test-php
 npm run test-php-multisite
 ```
 
-`npm run test-php-coverage` runs both and fails unless together they cover every line of `change-from-address.php`; `phpunit-coverage.yml` does the same on pull requests. It needs the environment started with Xdebug: `npm run start:tests -- --xdebug=coverage`.
+`npm run test-php-coverage` runs both, opens the plugin file without WordPress, and fails unless together they cover every line of `change-from-address.php`; `phpunit-coverage.yml` does the same on pull requests. It needs the environment started with Xdebug: `npm run start:tests -- --xdebug=coverage`.
 
 `npm run start` boots a separate development site from `.wp-env.json` with the plugin active, at `http://127.0.0.1:8888`. Keep that address: WordPress can’t send mail from its default sender on `localhost`. There is no build step and no JS/CSS.
 
